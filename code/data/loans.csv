@@ -1,0 +1,4 @@
+loan_id,borrower,principal_usd,default_risk
+L-001,Northwind Logistics,1000000,0.02
+L-002,Contoso Bakery,10000,0.40
+L-003,Fabrikam Florist,10000,0.40

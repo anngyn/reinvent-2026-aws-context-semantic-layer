@@ -1,0 +1,35 @@
+{
+  "admin user": {
+    "execute_sql": [
+      {
+        "values": [
+          {
+            "doubleValue": 0.027450980392156862
+          }
+        ]
+      }
+    ],
+    "search_names": [
+      "default risk",
+      "default_risk",
+      "credit-risk-reporting-policy.md",
+      "principal_usd",
+      "borrower"
+    ],
+    "agentic_retrieve_answer": "The portfolio's average default risk is **about 2.75%** (0.02745). This is the exposure-weighted figure across all 3 loans, which total $1,020,000 in principal.\n\nCredit Risk Reporting Policy CRP-7 defines \"average default risk\" as the exposure-weighted average, weighted by loan size. The formula is `SUM(principal_usd * default_risk) / SUM(principal_usd)` over `wsctx_lending.loans`. The policy says not to report a simple `AVG(default_risk)`, so I used the weighted figure.\n\nA simple average would give 27.3%, about ten times higher. It is not the reportable number. The gap is large because one big loan carries most of the principal and has low risk. A simple average would overstate the book's risk."
+  },
+  "wsctx-analyst-context-only": {
+    "execute_sql": {
+      "error": "AccessDeniedException",
+      "message": "The query engine denied access for this query. The connection has no DataAccessRole, so the tables are read with the caller's credentials: check that the caller can read the listed tables."
+    },
+    "search_names": [
+      "default_risk",
+      "principal_usd",
+      "borrower",
+      "loans",
+      "loan_id"
+    ],
+    "agentic_retrieve_answer": "I couldn't calculate the average default risk. The query on the loans table failed because access was denied. The error said the analyst role isn't authorized to run `glue:GetTable` on that table, so I have no figures to report.\n\nWhat I did find is where the data lives. The `wsctx_lending.loans` table is the commercial loan book, with one row per loan. These columns are relevant:\n- **`default_risk`** is the probability, from 0 to 1, that the loan defaults in the next 12 months.\n- **`principal_usd`** is the loan principal in US dollars.\n- `loan_id` and `borrower` identify each loan.\n\n\"Average\" could mean two things, and I would run both once access is granted:\n- **Simple average:** `AVG(default_risk)` across all loans.\n- **Principal-weighted average:** `SUM(default_risk * principal_usd) / SUM(principal_usd)`. This is usually the better measure of portfolio risk, because larger loans count for more.\n\nIf your team grants read access to `wsctx_lending.loans`, I can run both. If you tell me which definition you want, I can run just that one."
+  }
+}

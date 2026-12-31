@@ -1,0 +1,18 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "IngestFromKnowledgeBase",
+      "Effect": "Allow",
+      "Action": "context:IngestAgentContext",
+      "Resource": "*",
+      "Condition": { "ArnEquals": { "context:SourceArn": "arn:aws:bedrock:REGION:ACCOUNT_ID:knowledge-base/KB_ID" } }
+    },
+    {
+      "Sid": "SendKnowledgeBaseEntities",
+      "Effect": "Allow",
+      "Action": "bedrock:SendKnowledgeBaseEntities",
+      "Resource": "arn:aws:bedrock:REGION:ACCOUNT_ID:knowledge-base/KB_ID"
+    }
+  ]
+}

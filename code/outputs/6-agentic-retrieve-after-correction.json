@@ -1,0 +1,487 @@
+{
+  "label": "6-agentic-retrieve-after-correction",
+  "question": "What is the average default risk of our loan portfolio?",
+  "seconds": 9.4,
+  "retrievedContext": [
+    {
+      "documentId": "s3://wsctx-data-<ACCOUNT_ID>-us-east-1/policies/credit-risk-reporting-policy.md",
+      "entityType": "DOCUMENT",
+      "content": {
+        "text": "# Credit Risk Reporting Policy (CRP-7)\n\nOwner: Chief Risk Officer. Applies to every report, dashboard, and answer about the commercial loan book.\n\n## Portfolio default risk\n\nThe default risk of a portfolio, or of any group of loans, is the exposure-weighted average of each loan's default risk, weighted by loan size:\n\n    portfolio default risk = sum(principal_usd * default_risk) / sum(principal_usd)\n\n`principal_usd` and `default_risk` are columns of the `loans` table in the `wsctx_lending` database.\n\nNever report a simple (unweighted) average of `default_risk`. A simple average gives a $10,000 loan the same weight as a $1,000,000 loan and overstates the risk of a book that is mostly large, safe loans.\n\nWhen someone asks for the \"average risk\" or \"average default risk\" of the portfolio, they mean the exposure-weighted figure defined here.",
+        "mimeType": "text/plain"
+      }
+    },
+    {
+      "nodeId": "metric:ea0cf19a150d7b6f",
+      "entityType": "NODE",
+      "properties": {
+        "name": {
+          "stringValue": "default risk"
+        },
+        "description": {
+          "stringValue": "Portfolio default risk (policy CRP-7). Exposure-weighted average of default_risk, weighted by loan size: SUM(principal_usd * default_risk) / SUM(principal_usd) over wsctx_lending.loans. 'Average default risk' of the portfolio always means this figure. Never report AVG(default_risk): it gives a $10,000 loan the same weight as a $1,000,000 loan."
+        },
+        "metricId": {
+          "stringValue": "ea0cf19a150d7b6f"
+        },
+        "nodeType": {
+          "stringValue": "AWS::CONTEXT::METRIC"
+        },
+        "aws:context:connection-arns": {
+          "stringValue": "[\"arn:aws:context:us-east-1:<ACCOUNT_ID>:connection/conn-b7a418f535824b3193cfc933121f0944\"]"
+        }
+      }
+    },
+    {
+      "nodeId": "glueColumn:glueTable%3Aarn%253Aaws%253Aglue%253Aus-east-1%253A<ACCOUNT_ID>%253Atable%252Fwsctx_lending%252Floans:principal_usd",
+      "entityType": "NODE",
+      "properties": {
+        "aws:context:connection-arns": {
+          "stringValue": "[\"arn:aws:context:us-east-1:<ACCOUNT_ID>:connection/conn-a16aff3e0461441f8fdcb7034b4c3c3d\"]"
+        },
+        "sourceVersion": {
+          "stringValue": "1798712117360"
+        },
+        "vendor": {
+          "stringValue": "GLUE"
+        },
+        "dataType": {
+          "stringValue": "bigint"
+        },
+        "name": {
+          "stringValue": "principal_usd"
+        },
+        "description": {
+          "stringValue": "Loan principal in US dollars"
+        },
+        "tableNodeId": {
+          "stringValue": "glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3A<ACCOUNT_ID>%3Atable%2Fwsctx_lending%2Floans"
+        },
+        "nodeType": {
+          "stringValue": "AWS::CONTEXT::COLUMN"
+        },
+        "tableArn": {
+          "stringValue": "arn:aws:glue:us-east-1:<ACCOUNT_ID>:table/wsctx_lending/loans"
+        },
+        "isPartitionKey": {
+          "boolValue": false
+        },
+        "columnName": {
+          "stringValue": "principal_usd"
+        }
+      }
+    },
+    {
+      "nodeId": "glueColumn:glueTable%3Aarn%253Aaws%253Aglue%253Aus-east-1%253A<ACCOUNT_ID>%253Atable%252Fwsctx_lending%252Floans:default_risk",
+      "entityType": "NODE",
+      "properties": {
+        "aws:context:connection-arns": {
+          "stringValue": "[\"arn:aws:context:us-east-1:<ACCOUNT_ID>:connection/conn-a16aff3e0461441f8fdcb7034b4c3c3d\"]"
+        },
+        "sourceVersion": {
+          "stringValue": "1798712117360"
+        },
+        "vendor": {
+          "stringValue": "GLUE"
+        },
+        "dataType": {
+          "stringValue": "double"
+        },
+        "name": {
+          "stringValue": "default_risk"
+        },
+        "description": {
+          "stringValue": "Probability that the loan defaults in the next 12 months, from 0 to 1"
+        },
+        "tableNodeId": {
+          "stringValue": "glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3A<ACCOUNT_ID>%3Atable%2Fwsctx_lending%2Floans"
+        },
+        "nodeType": {
+          "stringValue": "AWS::CONTEXT::COLUMN"
+        },
+        "tableArn": {
+          "stringValue": "arn:aws:glue:us-east-1:<ACCOUNT_ID>:table/wsctx_lending/loans"
+        },
+        "isPartitionKey": {
+          "boolValue": false
+        },
+        "columnName": {
+          "stringValue": "default_risk"
+        }
+      }
+    },
+    {
+      "nodeId": "document:DVPY7L3RYA%3AJFBBHBQQGN%3As3%3A%2F%2Fwsctx-data-<ACCOUNT_ID>-us-east-1%2Fpolicies%2Fcredit-risk-reporting-policy.md",
+      "entityType": "NODE",
+      "properties": {
+        "kbId": {
+          "stringValue": "DVPY7L3RYA"
+        },
+        "aws:context:connection-arns": {
+          "stringValue": "[\"arn:aws:context:us-east-1:<ACCOUNT_ID>:connection/conn-b7a418f535824b3193cfc933121f0944\"]"
+        },
+        "bedrockDocument": {
+          "stringValue": "DVPY7L3RYA:JFBBHBQQGN:s3://wsctx-data-<ACCOUNT_ID>-us-east-1/policies/credit-risk-reporting-policy.md"
+        },
+        "receivedAt": {
+          "stringValue": "2026-12-31T10:26:42Z"
+        },
+        "type": {
+          "stringValue": "GENERAL_DOCUMENT"
+        },
+        "title": {
+          "stringValue": "credit-risk-reporting-policy.md"
+        },
+        "nodeType": {
+          "stringValue": "AWS::BEDROCK_KNOWLEDGE_BASE::DOCUMENT"
+        },
+        "url": {
+          "stringValue": "https://wsctx-data-<ACCOUNT_ID>-us-east-1.s3.amazonaws.com/policies/credit-risk-reporting-policy.md"
+        },
+        "contentHash": {
+          "stringValue": "a8db44acab273eb8dbb033e0df1ab43aef3f400d50190e3b97e99e2a004993cc"
+        },
+        "createdAt": {
+          "stringValue": "2026-12-31T10:15:08Z"
+        },
+        "dataSourceId": {
+          "stringValue": "JFBBHBQQGN"
+        },
+        "sourceUri": {
+          "stringValue": "https://wsctx-data-<ACCOUNT_ID>-us-east-1.s3.amazonaws.com/policies/credit-risk-reporting-policy.md"
+        },
+        "eventTime": {
+          "intValue": 1798713081
+        },
+        "workType": {
+          "stringValue": "DOCUMENT"
+        },
+        "name": {
+          "stringValue": "credit-risk-reporting-policy.md"
+        },
+        "indexId": {
+          "stringValue": "d086efc7-9148-4580-b53c-bc8f6b49c575"
+        },
+        "attributes": {
+          "stringValue": "{\"_created_at\":\"2026-12-31T10:15:08Z\",\"_data_source_id\":\"JFBBHBQQGN\",\"_data_source_type\":\"S3V2\",\"_document_title\":\"credit-risk-reporting-policy.md\",\"_file_type\":\"md\",\"_last_updated_at\":\"2026-12-31T10:15:08Z\",\"_source_uri\":\"https://wsctx-data-<ACCOUNT_ID>-us-east-1.s3.amazonaws.com/policies/credit-risk-reporting-policy.md\"}"
+        },
+        "documentId": {
+          "stringValue": "DVPY7L3RYA:JFBBHBQQGN:s3://wsctx-data-<ACCOUNT_ID>-us-east-1/policies/credit-risk-reporting-policy.md"
+        },
+        "knowledgeBaseId": {
+          "stringValue": "DVPY7L3RYA"
+        },
+        "bedrockDataSource": {
+          "stringValue": "JFBBHBQQGN"
+        },
+        "documentFormat": {
+          "stringValue": "PLAIN_TEXT"
+        },
+        "applicationId": {
+          "stringValue": "09ac4b30-9f61-4383-96b4-3536b353d61a"
+        },
+        "bedrockKnowledgeBase": {
+          "stringValue": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:knowledge-base/DVPY7L3RYA"
+        },
+        "updatedAt": {
+          "stringValue": "2026-12-31T10:15:08Z"
+        }
+      }
+    },
+    {
+      "nodeId": "glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3A<ACCOUNT_ID>%3Atable%2Fwsctx_lending%2Floans",
+      "entityType": "NODE",
+      "properties": {
+        "materializedViewStatus": {
+          "stringValue": "NotMaterializedView"
+        },
+        "databaseName": {
+          "stringValue": "wsctx_lending"
+        },
+        "aws:context:connection-arns": {
+          "stringValue": "[\"arn:aws:context:us-east-1:<ACCOUNT_ID>:connection/conn-a16aff3e0461441f8fdcb7034b4c3c3d\"]"
+        },
+        "sourceVersion": {
+          "stringValue": "1798712117360"
+        },
+        "multiDialectViewStatus": {
+          "stringValue": "Disabled"
+        },
+        "description": {
+          "stringValue": "Commercial loan book, one row per loan"
+        },
+        "schemaName": {
+          "stringValue": "wsctx_lending"
+        },
+        "nodeType": {
+          "stringValue": "AWS::CONTEXT::TABLE"
+        },
+        "tableName": {
+          "stringValue": "loans"
+        },
+        "tableArn": {
+          "stringValue": "arn:aws:glue:us-east-1:<ACCOUNT_ID>:table/wsctx_lending/loans"
+        },
+        "catalogName": {
+          "stringValue": "AWSDataCatalog"
+        },
+        "createdAt": {
+          "stringValue": "2026-12-31T10:15:17Z"
+        },
+        "catalogId": {
+          "stringValue": "<ACCOUNT_ID>"
+        },
+        "vendor": {
+          "stringValue": "GLUE"
+        },
+        "tableKind": {
+          "stringValue": "EXTERNAL_TABLE"
+        },
+        "name": {
+          "stringValue": "loans"
+        },
+        "namespace": {
+          "stringValue": "amazon.glue"
+        },
+        "updatedAt": {
+          "stringValue": "2026-12-31T10:15:17Z"
+        }
+      }
+    },
+    {
+      "nodeId": "glueLineageDataset:s3%3A%2F%2Fwsctx-data-<ACCOUNT_ID>-us-east-1%2Ftables%2Floans",
+      "entityType": "NODE",
+      "properties": {
+        "sourceId": {
+          "stringValue": "s3://wsctx-data-<ACCOUNT_ID>-us-east-1/tables/loans"
+        },
+        "name": {
+          "stringValue": "s3://wsctx-data-<ACCOUNT_ID>-us-east-1/tables/loans"
+        },
+        "nodeType": {
+          "stringValue": "AWS::CONTEXT::LINEAGE_DATASET"
+        },
+        "aws:context:connection-arns": {
+          "stringValue": "[\"arn:aws:context:us-east-1:<ACCOUNT_ID>:connection/conn-a16aff3e0461441f8fdcb7034b4c3c3d\"]"
+        },
+        "sourceType": {
+          "stringValue": "OPEN_LINEAGE"
+        },
+        "vendor": {
+          "stringValue": "GLUE_LINEAGE"
+        }
+      }
+    },
+    {
+      "nodeId": "glueColumn:glueTable%3Aarn%253Aaws%253Aglue%253Aus-east-1%253A<ACCOUNT_ID>%253Atable%252Fwsctx_lending%252Floans:loan_id",
+      "entityType": "NODE",
+      "properties": {
+        "aws:context:connection-arns": {
+          "stringValue": "[\"arn:aws:context:us-east-1:<ACCOUNT_ID>:connection/conn-a16aff3e0461441f8fdcb7034b4c3c3d\"]"
+        },
+        "sourceVersion": {
+          "stringValue": "1798712117360"
+        },
+        "vendor": {
+          "stringValue": "GLUE"
+        },
+        "dataType": {
+          "stringValue": "string"
+        },
+        "name": {
+          "stringValue": "loan_id"
+        },
+        "description": {
+          "stringValue": "Loan identifier"
+        },
+        "tableNodeId": {
+          "stringValue": "glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3A<ACCOUNT_ID>%3Atable%2Fwsctx_lending%2Floans"
+        },
+        "nodeType": {
+          "stringValue": "AWS::CONTEXT::COLUMN"
+        },
+        "tableArn": {
+          "stringValue": "arn:aws:glue:us-east-1:<ACCOUNT_ID>:table/wsctx_lending/loans"
+        },
+        "isPartitionKey": {
+          "boolValue": false
+        },
+        "columnName": {
+          "stringValue": "loan_id"
+        }
+      }
+    },
+    {
+      "nodeId": "glueColumn:glueTable%3Aarn%253Aaws%253Aglue%253Aus-east-1%253A<ACCOUNT_ID>%253Atable%252Fwsctx_lending%252Floans:borrower",
+      "entityType": "NODE",
+      "properties": {
+        "aws:context:connection-arns": {
+          "stringValue": "[\"arn:aws:context:us-east-1:<ACCOUNT_ID>:connection/conn-a16aff3e0461441f8fdcb7034b4c3c3d\"]"
+        },
+        "sourceVersion": {
+          "stringValue": "1798712117360"
+        },
+        "vendor": {
+          "stringValue": "GLUE"
+        },
+        "dataType": {
+          "stringValue": "string"
+        },
+        "name": {
+          "stringValue": "borrower"
+        },
+        "description": {
+          "stringValue": "Borrower name"
+        },
+        "tableNodeId": {
+          "stringValue": "glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3A<ACCOUNT_ID>%3Atable%2Fwsctx_lending%2Floans"
+        },
+        "nodeType": {
+          "stringValue": "AWS::CONTEXT::COLUMN"
+        },
+        "tableArn": {
+          "stringValue": "arn:aws:glue:us-east-1:<ACCOUNT_ID>:table/wsctx_lending/loans"
+        },
+        "isPartitionKey": {
+          "boolValue": false
+        },
+        "columnName": {
+          "stringValue": "borrower"
+        }
+      }
+    },
+    {
+      "nodeId": "glueDatabase:<ACCOUNT_ID>:wsctx_lending",
+      "entityType": "NODE",
+      "properties": {
+        "catalogId": {
+          "stringValue": "<ACCOUNT_ID>"
+        },
+        "aws:context:connection-arns": {
+          "stringValue": "[\"arn:aws:context:us-east-1:<ACCOUNT_ID>:connection/conn-a16aff3e0461441f8fdcb7034b4c3c3d\"]"
+        },
+        "sourceVersion": {
+          "stringValue": "1798712111087"
+        },
+        "sourceSystem": {
+          "stringValue": "Native"
+        },
+        "vendor": {
+          "stringValue": "GLUE"
+        },
+        "name": {
+          "stringValue": "wsctx_lending"
+        },
+        "description": {
+          "stringValue": "Commercial lending data"
+        },
+        "schemaName": {
+          "stringValue": "wsctx_lending"
+        },
+        "nodeType": {
+          "stringValue": "AWS::CONTEXT::SCHEMA"
+        }
+      }
+    },
+    {
+      "nodeId": "glueLineageJob:glue_manual.wsctx_lending.loans",
+      "entityType": "NODE",
+      "properties": {
+        "sourceId": {
+          "stringValue": "glue_manual.wsctx_lending.loans"
+        },
+        "latestRunEndTime": {
+          "stringValue": "2026-12-31T10:15:17Z"
+        },
+        "processingType": {
+          "stringValue": "BATCH"
+        },
+        "aws:context:connection-arns": {
+          "stringValue": "[\"arn:aws:context:us-east-1:<ACCOUNT_ID>:connection/conn-a16aff3e0461441f8fdcb7034b4c3c3d\"]"
+        },
+        "sourceVersion": {
+          "stringValue": "1798712117000"
+        },
+        "description": {
+          "stringValue": "Created by arn:aws:iam::<ACCOUNT_ID>:user/anngyn"
+        },
+        "nodeType": {
+          "stringValue": "AWS::CONTEXT::JOB"
+        },
+        "createdAt": {
+          "stringValue": "2026-12-31T10:16:42Z"
+        },
+        "latestEventTimestamp": {
+          "stringValue": "2026-12-31T10:15:17Z"
+        },
+        "vendor": {
+          "stringValue": "GLUE_LINEAGE"
+        },
+        "integration": {
+          "stringValue": "glue"
+        },
+        "name": {
+          "stringValue": "wsctx_lending.loans"
+        },
+        "jobType": {
+          "stringValue": "COMMAND"
+        },
+        "latestRunStatus": {
+          "stringValue": "COMPLETE"
+        },
+        "latestRunId": {
+          "stringValue": "a1db55c8-b83a-3aa6-99ec-bc5da07cb8ea"
+        },
+        "updatedAt": {
+          "stringValue": "2026-12-31T10:16:42Z"
+        }
+      }
+    },
+    {
+      "nodeId": "arn:aws:glue:us-east-1:<ACCOUNT_ID>:table/wsctx_lending/loans",
+      "entityType": "NODE",
+      "summary": "portfolio_default_risk\tloan_count\ttotal_principal\n0.027450980392156862\t3\t1020000.0\n(1 rows)",
+      "properties": {
+        "sourceQuery": {
+          "stringValue": "SELECT SUM(CAST(\"principal_usd\" AS DOUBLE) * \"default_risk\") / SUM(CAST(\"principal_usd\" AS DOUBLE)) AS \"portfolio_default_risk\", COUNT(*) AS \"loan_count\", SUM(\"principal_usd\") AS \"total_principal\" FROM \"arn:aws:glue:us-east-1:<ACCOUNT_ID>:table/wsctx_lending/loans\""
+        }
+      }
+    }
+  ],
+  "answer": "The average default risk of your loan portfolio is **about 2.75%** (0.02745). It is the exposure-weighted figure, calculated over 3 loans with total principal of $1,020,000.\n\nPolicy CRP-7 defines \"average default risk\" as the exposure-weighted average, $$\\frac{\\sum principal\\_usd \\times default\\_risk}{\\sum principal\\_usd}$$ over `wsctx_lending.loans`. I used that definition, not a simple `AVG(default_risk)`. The policy says a simple average gives a small loan the same weight as a large one.",
+  "citations": [
+    {
+      "startIndex": 0,
+      "endIndex": 173,
+      "references": [
+        {
+          "nodeId": "arn:aws:glue:us-east-1:<ACCOUNT_ID>:table/wsctx_lending/loans"
+        }
+      ]
+    },
+    {
+      "startIndex": 175,
+      "endIndex": 353,
+      "references": [
+        {
+          "documentId": "s3://wsctx-data-<ACCOUNT_ID>-us-east-1/policies/credit-risk-reporting-policy.md"
+        },
+        {
+          "nodeId": "metric:ea0cf19a150d7b6f"
+        }
+      ]
+    },
+    {
+      "startIndex": 354,
+      "endIndex": 495,
+      "references": [
+        {
+          "documentId": "s3://wsctx-data-<ACCOUNT_ID>-us-east-1/policies/credit-risk-reporting-policy.md"
+        },
+        {
+          "nodeId": "metric:ea0cf19a150d7b6f"
+        }
+      ]
+    }
+  ]
+}

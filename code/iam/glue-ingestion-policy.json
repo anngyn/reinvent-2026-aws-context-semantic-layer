@@ -1,0 +1,24 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "IngestFromGlueDataCatalog",
+      "Effect": "Allow",
+      "Action": "context:IngestAgentContext",
+      "Resource": "*",
+      "Condition": {
+        "ArnLike": { "context:SourceArn": [
+          "arn:aws:glue:REGION:ACCOUNT_ID:catalog",
+          "arn:aws:glue:REGION:ACCOUNT_ID:catalog/*",
+          "arn:aws:glue:REGION:ACCOUNT_ID:connection/*" ] },
+        "StringEquals": { "aws:ResourceAccount": "${aws:PrincipalAccount}" }
+      }
+    },
+    {
+      "Sid": "SendGlueMetadata",
+      "Effect": "Allow",
+      "Action": "glue:SendMetadata",
+      "Resource": "arn:aws:glue:REGION:ACCOUNT_ID:catalog"
+    }
+  ]
+}

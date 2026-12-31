@@ -1,0 +1,70 @@
+[
+  {
+    "step": "create_curation_policy",
+    "id": "pol-c1928715657e4e37b961dd86b9dc5463",
+    "status": "DRAFT"
+  },
+  {
+    "step": "create_curation_policy_version",
+    "id": "pol-c1928715657e4e37b961dd86b9dc5463",
+    "status": "ACTIVE",
+    "lastPublishedVersion": "1"
+  },
+  {
+    "step": "associate_curation_policy",
+    "agentContextId": "ac-dfaf3186848b4065b2b82c31e8183408",
+    "curationPolicyId": "pol-c1928715657e4e37b961dd86b9dc5463"
+  },
+  {
+    "step": "create_change_set (wrong correction)",
+    "status": "PENDING",
+    "accessControl": "NO_ACL",
+    "id": "cs-b1132074a7ce54e12ad48cadab3e70ba"
+  },
+  {
+    "step": "list_curation_proposals PENDING_REVIEW",
+    "items": [
+      {
+        "changeSetId": "cs-b1132074a7ce54e12ad48cadab3e70ba",
+        "title": "Update 'metric:ea0cf19a150d7b6f'",
+        "generatedBy": "DIRECT_MODIFICATION",
+        "revisionId": "bf49e408-8bcd-498f-b7f7-335b2d632efe",
+        "status": "PENDING_REVIEW",
+        "accessControl": "NO_ACL",
+        "agentContextId": "ac-dfaf3186848b4065b2b82c31e8183408",
+        "expiresAt": "2027-01-01 17:43:58.652000+07:00",
+        "createdAt": "2026-12-31 17:43:58.652000+07:00",
+        "updatedAt": "2026-12-31 17:43:58.652000+07:00",
+        "id": "cp-a4e675b0f0685e1f6a50a279004889e8"
+      }
+    ]
+  },
+  {
+    "step": "get_curation_proposal",
+    "id": "cp-a4e675b0f0685e1f6a50a279004889e8",
+    "status": "PENDING_REVIEW",
+    "generatedBy": "DIRECT_MODIFICATION",
+    "triggeringPolicies": [
+      {
+        "policyId": "pol-c1928715657e4e37b961dd86b9dc5463"
+      }
+    ],
+    "expiresAt": "2027-01-01 17:43:58.652000+07:00"
+  },
+  {
+    "step": "metric description while the change is pending",
+    "unchanged": true,
+    "description": "Portfolio default risk (policy CRP-7). Exposure-weighted average of default_risk, weighted by loan size: SUM(principal_usd * default_risk) / SUM(principal_usd) over wsctx_lending.loans. 'Average default risk' of the portfolio always means this figure. Never report AVG(default_risk): it gives a $10,000 loan the same weight as a $1,000,000 loan."
+  },
+  {
+    "step": "reject_curation_proposal",
+    "id": "cp-a4e675b0f0685e1f6a50a279004889e8",
+    "status": "REJECTED"
+  },
+  {
+    "step": "change set after reject",
+    "status": "SUPPRESSED",
+    "generatedBy": "DIRECT_MODIFICATION",
+    "id": "cs-b1132074a7ce54e12ad48cadab3e70ba"
+  }
+]

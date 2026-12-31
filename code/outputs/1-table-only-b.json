@@ -1,0 +1,28 @@
+{
+  "label": "1-table-only-b",
+  "mode": "table",
+  "model": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "region": "us-east-1",
+  "question": "What is the average default risk of our loan portfolio?",
+  "answer": "The **average default risk of your loan portfolio is approximately 0.273 or 27.3%**.\n\nThis means that, on average across all loans in the portfolio, there is a 27.3% probability that a loan will default within the next 12 months. This is a relatively high default risk level that may warrant attention to portfolio management and risk mitigation strategies.",
+  "seconds": 15.0,
+  "model_calls": 3,
+  "input_tokens": 2657,
+  "output_tokens": 253,
+  "tool_calls": [
+    {
+      "tool": "describe_table",
+      "input": {},
+      "status": "success",
+      "result": "{\"table\": \"wsctx_lending.loans\", \"description\": \"Commercial loan book, one row per loan\", \"columns\": [{\"name\": \"loan_id\", \"type\": \"string\", \"comment\": \"Loan identifier\"}, {\"name\": \"borrower\", \"type\": \"string\", \"comment\": \"Borrower name\"}, {\"name\": \"principal_usd\", \"type\": \"bigint\", \"comment\": \"Loan principal in US dollars\"}, {\"name\": \"default_risk\", \"type\": \"double\", \"comment\": \"Probability that the loan defaults in the next 12 months, from 0 to 1\"}]}"
+    },
+    {
+      "tool": "run_sql",
+      "input": {
+        "sql": "SELECT AVG(default_risk) as average_default_risk FROM wsctx_lending.loans"
+      },
+      "status": "success",
+      "result": "{\"columns\": [\"average_default_risk\"], \"rows\": [[\"0.2733333333333334\"]]}"
+    }
+  ]
+}
