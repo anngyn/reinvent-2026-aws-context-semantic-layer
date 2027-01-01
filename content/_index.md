@@ -19,4 +19,4 @@ The bank's policy says 2.75%.
 
 I ran every hands-on part on 31 December 2026 in us-east-1, with Claude Haiku 4.5 on Amazon Bedrock. The real outputs of every run are in [`code/outputs/`](https://github.com/anngyn/reinvent-2026-aws-context-semantic-layer/tree/main/code/outputs). The AWS Quick part is written from the documentation only, because the lab account has no Quick subscription.
 
-{{< children >}}
+{{< children />}}
